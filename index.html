@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0B1B26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="طليق">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B1B26'/%3E%3Cpath d='M20 50c6-18 12-18 18 0s12 18 18 0 12-18 18 0' stroke='%2333B7A0' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230B1B26'/%3E%3Cpath d='M20 50c6-18 12-18 18 0s12 18 18 0 12-18 18 0' stroke='%2333B7A0' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>طليق — تدريب النطق المكثف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#0B1B26; --bg-1:#122636; --bg-2:#17303F;
+    --teal:#33B7A0; --teal-dark:#1F8B7A; --teal-soft:#1B3B3B;
+    --amber:#E3A64B; --amber-soft:#3A2E1B;
+    --text-hi:#EAF3F1; --text-mid:#AFC4C1; --text-low:#6E8A87;
+    --border:rgba(255,255,255,0.09); --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--bg-0);color:var(--text-hi);font-family:'IBM Plex Sans Arabic', sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
+  button, input, textarea, select{font-family:inherit;}
+  .app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+  .topbar{padding:18px 20px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid var(--border);}
+  .brand{display:flex;align-items:center;gap:8px;}
+  .brand h1{font-size:17px;font-weight:700;letter-spacing:.01em;margin:0;}
+  .hero-greeting{font-size:13px;color:var(--teal);font-weight:500;margin:0 0 6px;}
+  .topbar .streak{font-size:12px;color:var(--text-mid);display:flex;align-items:center;gap:5px;}
+  main{flex:1;padding:20px 20px 100px;}
+  .view{display:none;}
+  .view.active{display:block;animation:fadein .25s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
+
+  h2.section-title{font-size:14px;font-weight:600;color:var(--text-mid);margin:28px 0 12px;letter-spacing:.02em;}
+  h2.section-title:first-child{margin-top:0;}
+  .section-title-row{display:flex;align-items:center;margin:28px 0 12px;}
+  .section-title-row:first-child{margin-top:0;}
+  .section-title-row h2.section-title{margin:0;}
+  .info-toggle{width:18px;height:18px;border-radius:50%;border:1px solid var(--text-low);background:none;color:var(--text-low);font-size:11px;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-inline-start:8px;padding:0;flex-shrink:0;}
+  .info-toggle:hover{border-color:var(--teal);color:var(--teal);}
+  .info-panel{display:none;font-size:12.5px;color:var(--text-mid);line-height:1.7;background:var(--bg-2);border-radius:10px;padding:12px 14px;margin:0 0 14px;}
+  .info-panel.open{display:block;}
+  .info-panel p{margin:0 0 8px;}
+  .info-panel p:last-child{margin-bottom:0;}
+  .info-panel strong{color:var(--text-hi);font-weight:600;}
+
+  .hero{background:linear-gradient(160deg,var(--bg-2),var(--bg-1));border:0.5px solid var(--border);border-radius:20px;padding:24px 20px;display:flex;align-items:center;gap:18px;}
+  .ring-wrap{position:relative;width:88px;height:88px;flex-shrink:0;}
+  .ring-wrap svg{transform:rotate(-90deg);}
+  .ring-bg{fill:none;stroke:rgba(255,255,255,0.08);stroke-width:8;}
+  .ring-fg{fill:none;stroke:var(--teal);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .5s ease;}
+  .ring-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;}
+  .hero-info .day-count{font-size:13px;color:var(--text-mid);margin:0 0 4px;}
+  .hero-info .phase-name{font-size:16px;font-weight:600;margin:0 0 6px;}
+  .hero-info .phase-desc{font-size:12.5px;color:var(--text-mid);margin:0;line-height:1.6;}
+
+  .checklist{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+  .check-item{display:flex;align-items:center;gap:12px;background:var(--bg-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:13px 14px;cursor:pointer;transition:border-color .15s, background .8s;}
+  .check-item:hover{border-color:var(--border);background:var(--bg-2);}
+  .check-dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--text-low);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:.15s;}
+  .check-item.done .check-dot{background:var(--teal);border-color:var(--teal);}
+  .check-dot svg{width:12px;height:12px;opacity:0;transition:.15s;}
+  .check-item.done .check-dot svg{opacity:1;}
+  .check-text{flex:1;}
+  .check-title{font-size:14px;font-weight:500;}
+  .check-sub{font-size:12px;color:var(--text-mid);margin-top:2px;}
+  .check-item.done .check-title{color:var(--text-mid);text-decoration:line-through;text-decoration-color:var(--text-low);}
+  .chev{color:var(--text-low);font-size:14px;}
+  @keyframes donepulse{0%{background:var(--teal-soft);border-color:var(--teal);}100%{background:var(--bg-1);border-color:var(--border);}}
+  .check-item.just-done{animation:donepulse 1.6s ease;}
+
+  .btn{background:var(--bg-2);border:0.5px solid var(--border);color:var(--text-hi);border-radius:10px;padding:10px 16px;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;}
+  .btn:hover{background:var(--teal-soft);border-color:var(--teal-dark);}
+  .btn:active{transform:scale(.98);}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#062421;font-weight:600;}
+  .btn.primary:hover{background:var(--teal-dark);}
+  .btn.block{width:100%;justify-content:center;}
+  .btn:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+  .row{display:flex;gap:10px;}
+
+  .pattern-row{display:flex;justify-content:center;gap:10px;margin-bottom:22px;}
+  .pattern-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:11px 18px;border-radius:12px;border:0.5px solid var(--border);background:var(--bg-1);cursor:pointer;transition:.15s;}
+  .pattern-btn.active{border-color:var(--teal);background:var(--teal-soft);}
+  .lang-btn.active{background:var(--teal-soft);border-color:var(--teal-dark);color:var(--teal);}
+  .os-btn.active{background:var(--teal-soft);border-color:var(--teal-dark);color:var(--teal);}
+  .pattern-btn .p-name{font-size:13.5px;font-weight:500;}
+  .pattern-btn .p-sub{font-size:11.5px;color:var(--text-mid);}
+  .circle-wrap{width:210px;height:210px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;}
+  .circle{width:130px;height:130px;border-radius:50%;background:var(--teal-soft);border:1px solid var(--teal-dark);display:flex;align-items:center;justify-content:center;transition:transform 1s linear;}
+  .circle .phase{font-size:14.5px;font-weight:600;color:var(--teal);}
+  .circle .timer{font-size:26px;font-weight:700;color:var(--teal);}
+  .phase-instruction{font-size:12.5px;color:var(--text-mid);text-align:center;margin:0 0 18px;min-height:34px;line-height:1.5;padding:0 12px;}
+  .breath-controls{display:flex;justify-content:center;gap:10px;margin-bottom:20px;}
+  .cycle-info{text-align:center;font-size:12.5px;color:var(--text-mid);margin-top:14px;}
+
+  .card{background:var(--bg-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:14px;}
+  .card h3{font-size:14px;font-weight:600;margin:0 0 8px;}
+  .card p.hint{font-size:12.5px;color:var(--text-mid);margin:0 0 12px;line-height:1.6;}
+  .passage{font-size:14.5px;line-height:2;background:var(--bg-2);border-radius:10px;padding:14px;margin-bottom:10px;}
+  .stopwatch{font-size:32px;font-weight:700;color:var(--teal);text-align:center;margin:8px 0 12px;}
+  .word-input-row{display:flex;gap:8px;margin-bottom:12px;}
+  .word-input-row input{flex:1;background:var(--bg-2);border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text-hi);font-size:13.5px;}
+  .word-input-row select{background:var(--bg-2);border:0.5px solid var(--border);border-radius:8px;padding:9px 8px;color:var(--text-hi);font-size:13px;}
+  .word-list{display:flex;flex-direction:column;gap:8px;}
+  .word-row{display:flex;align-items:center;gap:10px;background:var(--bg-2);border-radius:8px;padding:9px 12px;}
+  .word-row.practiced{border:0.5px solid var(--teal-dark);}
+  .word-text{flex:1;font-size:14px;}
+  .word-btn{font-size:12px;padding:6px 10px;border-radius:7px;}
+  .icon-btn{background:none;border:none;color:var(--text-low);cursor:pointer;font-size:15px;padding:4px;}
+  .word-cat-label{font-size:11px;color:var(--text-low);margin:12px 0 6px;font-weight:600;}
+  .word-cat-label:first-child{margin-top:0;}
+  .tally-row{display:flex;gap:12px;}
+  .tally-box{flex:1;background:var(--bg-2);border-radius:10px;padding:14px;text-align:center;}
+  .tally-box .num{font-size:28px;font-weight:700;color:var(--teal);}
+  .tally-box .lbl{font-size:12px;color:var(--text-mid);margin:4px 0 10px;}
+
+  .banner{background:var(--amber-soft);border:0.5px solid var(--amber);color:var(--amber);border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px;line-height:1.6;}
+  .banner.good{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);}
+  .banner .link{text-decoration:underline;cursor:pointer;}
+
+  .ladder-item{display:flex;align-items:flex-start;gap:12px;background:var(--bg-1);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;cursor:pointer;}
+  .ladder-num{width:26px;height:26px;border-radius:50%;background:var(--bg-2);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:var(--text-mid);flex-shrink:0;}
+  .ladder-item.done .ladder-num{background:var(--teal);color:#062421;}
+  .ladder-text{flex:1;}
+  .ladder-label{font-size:14px;font-weight:500;}
+  .ladder-item.done .ladder-label{color:var(--text-mid);}
+  .ladder-date{font-size:11.5px;color:var(--text-low);margin-top:3px;}
+
+  .grid-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:18px;}
+  .cell{aspect-ratio:1;border-radius:7px;background:var(--bg-1);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10.5px;color:var(--text-low);}
+  .cell.future{opacity:.35;}
+  .cell.partial{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);}
+  .cell.full{background:var(--teal-soft);border-color:var(--teal);color:var(--teal);font-weight:600;}
+  .cell.missed{background:rgba(226,75,75,.08);border-color:rgba(226,75,75,.35);}
+  .stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+  .stat-box{background:var(--bg-1);border-radius:12px;padding:14px;}
+  .stat-box .num{font-size:22px;font-weight:700;}
+  .stat-box .lbl{font-size:12px;color:var(--text-mid);margin-top:2px;}
+  .note-area{width:100%;background:var(--bg-1);border:0.5px solid var(--border);border-radius:10px;padding:12px;color:var(--text-hi);font-size:13.5px;min-height:70px;resize:vertical;}
+  .privacy-note{font-size:11.5px;color:var(--text-low);text-align:center;margin-top:18px;line-height:1.7;}
+
+  .onboard-overlay{position:fixed;inset:0;background:rgba(6,14,20,0.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;}
+  .onboard-card{background:var(--bg-1);border:0.5px solid var(--border);border-radius:18px;padding:26px 22px;max-width:340px;width:100%;text-align:center;}
+  .onboard-card h2{font-size:18px;font-weight:600;margin:0 0 8px;}
+  .onboard-card p{font-size:13px;color:var(--text-mid);margin:0 0 16px;line-height:1.6;}
+  .onboard-card input{width:100%;background:var(--bg-2);border:0.5px solid var(--border);border-radius:8px;padding:11px 12px;color:var(--text-hi);font-size:14px;margin-bottom:14px;text-align:center;}
+
+  @media (min-width:700px){ .app{max-width:640px;} main{padding:28px 34px 110px;} }
+
+  .bottomnav{position:sticky;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:rgba(11,27,38,0.92);backdrop-filter:blur(10px);border-top:0.5px solid var(--border);padding:8px 2px calc(8px + env(safe-area-inset-bottom));}
+  .navbtn{background:none;border:none;color:var(--text-low);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 5px;font-size:9.5px;font-family:inherit;}
+  .navbtn svg{width:19px;height:19px;}
+  .navbtn.active{color:var(--teal);}
+
+  @media (prefers-reduced-motion: reduce){ *{transition-duration:.01ms !important;animation-duration:.01ms !important;} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="onboard-overlay" id="onboard-overlay">
+    <div class="onboard-card">
+      <h2>أهلاً بك</h2>
+      <p>ما اسمك؟ ليصبح التطبيق خاصاً بك. ولو شاركته مع أصدقائك، كل واحد منهم يحتفظ بتقدمه الخاص على جهازه تلقائياً.</p>
+      <input type="text" id="onboard-name-input" placeholder="اسمك">
+      <button class="btn primary block" id="onboard-start-btn">ابدأ التدريب</button>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" stroke="var(--teal)" stroke-width="2"/>
+        <path d="M6 16c2-6 4-6 6 0s4 6 6 0 4-6 6 0" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <h1>طليق</h1>
+    </div>
+    <div class="streak" id="streak-label">متتالية: ٠ يوم</div>
+  </div>
+
+  <main>
+
+    <section class="view active" id="view-today">
+      <div class="banner" id="evening-banner" style="display:none;"></div>
+      <div class="hero">
+        <div class="ring-wrap">
+          <svg width="88" height="88" viewBox="0 0 88 88">
+            <circle class="ring-bg" cx="44" cy="44" r="38"></circle>
+            <circle class="ring-fg" id="ring-fg" cx="44" cy="44" r="38" stroke-dasharray="238.76" stroke-dashoffset="238.76"></circle>
+          </svg>
+          <div class="ring-label" id="ring-label">٠٪</div>
+        </div>
+        <div class="hero-info">
+          <p class="hero-greeting" id="hero-greeting"></p>
+          <p class="day-count" id="day-count">اليوم ١ من ٤٢</p>
+          <p class="phase-name" id="phase-name">المرحلة الأولى: إعادة التفعيل</p>
+          <p class="phase-desc" id="phase-desc">تأسيس التنفس والتقنيات قبل الانتقال للتعرض الفعلي.</p>
+        </div>
+      </div>
+      <h2 class="section-title">مهام اليوم</h2>
+      <div class="checklist" id="today-checklist"></div>
+
+      <h2 class="section-title">قلقك اليوم</h2>
+      <div class="card">
+        <p class="hint" style="margin-bottom:6px;">قبل التمرين (١ = مرتاح تماماً، ٥ = قلق شديد)</p>
+        <div class="row" id="anxiety-before-row"></div>
+        <p class="hint" style="margin:14px 0 6px;">بعد التمرين</p>
+        <div class="row" id="anxiety-after-row"></div>
+      </div>
+
+      <h2 class="section-title">ملخص جلستك اليوم</h2>
+      <div class="card" id="daily-review-card"></div>
+    </section>
+
+    <section class="view" id="view-breathing">
+      <div class="section-title-row">
+        <h2 class="section-title">أداة التنفس الحجابي</h2>
+        <button class="info-toggle" data-info="info-breathing" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-breathing">
+        <p><strong>كيف تتأكد من التنفيذ الصحيح:</strong> ضع يداً على صدرك وأخرى على بطنك. خلال الشهيق يجب أن ترتفع يد البطن بوضوح بينما تبقى يد الصدر شبه ثابتة.</p>
+        <p><strong>متى تستخدم كل نمط:</strong> "تنفس هادئ" للتمرين اليومي المنفصل. "دعم النطق" له زفير أطول يحاكي الكلام الفعلي — استخدمه قبل القراءة أو أي محادثة حقيقية مباشرة.</p>
+      </div>
+      <div class="pattern-row">
+        <div class="pattern-btn active" data-pattern="calm"><span class="p-name">تنفس هادئ</span><span class="p-sub">٤ - ٤ - ٦ ثانية</span></div>
+        <div class="pattern-btn" data-pattern="speech"><span class="p-name">دعم النطق</span><span class="p-sub">٤ - ٢ - ٨ ثانية</span></div>
+      </div>
+      <div class="circle-wrap">
+        <div class="circle" id="breath-circle"><div style="text-align:center;"><div class="phase" id="breath-phase">جاهز</div><div class="timer" id="breath-timer">٠</div></div></div>
+      </div>
+      <p class="phase-instruction" id="phase-instruction"></p>
+      <div class="breath-controls">
+        <button class="btn primary" id="breath-play">بدء</button>
+        <button class="btn" id="breath-reset">إعادة</button>
+      </div>
+      <div class="tally-row">
+        <div class="tally-box"><div class="num" id="calm-count">٠</div><div class="lbl">تنفس هادئ اليوم</div></div>
+        <div class="tally-box"><div class="num" id="speech-count">٠</div><div class="lbl">دعم النطق اليوم</div></div>
+      </div>
+      <p class="cycle-info" id="cycle-info">دورات اليوم: ٠ / ١٠ — الهدف اليومي المشترك</p>
+      <div class="banner good" id="breath-complete-banner" style="display:none;"></div>
+    </section>
+
+    <section class="view" id="view-techniques">
+      <h2 class="section-title">تقنيات النطق</h2>
+      <p class="hint" style="font-size:12.5px;color:var(--text-mid);margin-bottom:16px;line-height:1.6;">جرّب كل تقنية بمفردها أولاً، ثم ادمج تقنيتين معاً داخل تمرين القراءة لتكتشف أي مزيج يناسب كلامك أكثر. كل تقنية تحتاج ثلاثاً إلى خمس دقائق يومياً تقريباً.</p>
+      <div id="tech-hub-list"></div>
+    </section>
+
+    <section class="view" id="view-reading">
+      <button class="btn back-to-hub" style="margin-bottom:16px;">‹ رجوع لتقنيات النطق</button>
+      <div class="section-title-row">
+        <h2 class="section-title">الكلام المُطال — تمرين القراءة</h2>
+        <button class="info-toggle" data-info="info-reading" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-reading">
+        <p>الكلام المُطال هو الأسلوب الأكثر دعماً بالأدلة العلمية لتحسين طلاقة الكلام لدى البالغين. الفائدة ليست في إنهاء القراءة بسرعة، بل في التحكم بإيقاع بطيء متساوٍ.</p>
+        <p>الوقت المقترح مبني على معدل قراءة متعمَّد التباطؤ (تقدير عملي، لا رقماً سريرياً موحّداً) ليعطيك مرجعاً تقارن نفسك به.</p>
+      </div>
+      <div class="card">
+        <div class="lang-row" style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="btn lang-btn active" data-lang="ar" style="flex:1;">العربية</button>
+          <button class="btn lang-btn" data-lang="en" style="flex:1;">English</button>
+        </div>
+        <div class="passage" id="reading-passage" dir="auto"></div>
+        <p class="hint" style="margin-bottom:8px;">ركّز اليوم على (اختر واحدة أو أكثر، اختياري):</p>
+        <div class="row" id="focus-row" style="flex-wrap:wrap;margin-bottom:14px;"></div>
+        <p class="hint" id="reading-target"></p>
+        <div class="stopwatch" id="reading-stopwatch">٠:٠٠</div>
+        <button class="btn primary block" id="reading-btn">ابدأ القراءة</button>
+        <p class="hint" id="reading-feedback" style="margin-top:10px;display:none;"></p>
+        <div id="naturalness-block" style="display:none;margin-top:10px;">
+          <p class="hint" style="margin-bottom:6px;">قيّم طبيعية كلامك الآن (١ = آلي جداً، ٥ = طبيعي تماماً):</p>
+          <div class="row" id="naturalness-row"></div>
+        </div>
+        <button class="btn block" id="record-btn" style="margin-top:10px;">سجّل صوتك أثناء القراءة</button>
+        <audio id="record-playback" controls style="width:100%;margin-top:10px;display:none;"></audio>
+        <p class="hint" id="record-status" style="margin-top:8px;display:none;"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-easyonset">
+      <button class="btn back-to-hub" style="margin-bottom:16px;">‹ رجوع لتقنيات النطق</button>
+      <div class="section-title-row">
+        <h2 class="section-title">البدء اللين</h2>
+        <button class="info-toggle" data-info="info-easyonset" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-easyonset">
+        <p><strong>Easy Onset:</strong> ابدأ الصوت الأول من الكلمة بانزلاق تدريجي للهواء والصوت معاً، بدل الهجوم المباشر عليه. تخيّل أن الكلمة "تنساب" لا "تُطلَق".</p>
+        <p>مارس عشر كلمات على الأقل يومياً. خمس دقائق كافية إن ركّزت فعلاً على الانزلاق لا على السرعة.</p>
+      </div>
+      <div class="card">
+        <p class="hint" id="easyonset-tier" style="margin-bottom:10px;"></p>
+        <div class="passage" id="easyonset-word" style="text-align:center;font-size:22px;font-weight:600;"></div>
+        <button class="btn primary block" id="easyonset-next" style="margin-top:14px;">الكلمة التالية</button>
+        <p class="cycle-info" id="easyonset-count"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-lightcontact">
+      <button class="btn back-to-hub" style="margin-bottom:16px;">‹ رجوع لتقنيات النطق</button>
+      <div class="section-title-row">
+        <h2 class="section-title">التماس المفصلي الخفيف</h2>
+        <button class="info-toggle" data-info="info-lightcontact" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-lightcontact">
+        <p><strong>Light Articulatory Contact:</strong> قلّل الضغط الفيزيائي بين أعضاء النطق (الشفتين، اللسان، الأسنان) عند نطق الحروف الساكنة، خصوصاً الانفجارية، بدل الإغلاق الكامل المتوتر.</p>
+        <p>مارس عشر كلمات على الأقل يومياً بتماس خفيف جداً بدل الضغط الكامل.</p>
+      </div>
+      <div class="card">
+        <p class="hint" id="lightcontact-tier" style="margin-bottom:10px;"></p>
+        <div class="passage" id="lightcontact-word" style="text-align:center;font-size:22px;font-weight:600;"></div>
+        <button class="btn primary block" id="lightcontact-next" style="margin-top:14px;">الكلمة التالية</button>
+        <p class="cycle-info" id="lightcontact-count"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-prepset">
+      <button class="btn back-to-hub" style="margin-bottom:16px;">‹ رجوع لتقنيات النطق</button>
+      <div class="section-title-row">
+        <h2 class="section-title">الإعداد المسبق — كلمات صعبة</h2>
+        <button class="info-toggle" data-info="info-prep" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-prep">
+        <p><strong>Preparatory Set:</strong> قبل الوصول إلى الكلمة الصعبة، توقّف ذهنياً لحظة واحدة، وابدأ صوتها الأول ببطء وبتماس خفيف جداً، ثم انزلق تدريجياً إلى بقية الكلمة دون توقف مفاجئ.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:13px;color:var(--text-mid);">كلمات اليوم من نص القراءة</h3>
+        <div class="word-list" id="auto-word-list" style="margin-bottom:16px;"></div>
+        <h3 style="font-size:13px;color:var(--text-mid);">كلماتك الشخصية</h3>
+        <div class="word-input-row">
+          <input type="text" id="word-input" placeholder="اكتب كلمة صعبة">
+          <select id="word-category">
+            <option value="plosive">انفجاري</option>
+            <option value="fricative">احتكاكي</option>
+            <option value="nasal">أنفي</option>
+            <option value="other">أخرى</option>
+          </select>
+          <button class="btn" id="word-add">إضافة</button>
+        </div>
+        <div class="word-list" id="word-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-tally">
+      <button class="btn back-to-hub" style="margin-bottom:16px;">‹ رجوع لتقنيات النطق</button>
+      <div class="section-title-row">
+        <h2 class="section-title">السحب والإلغاء</h2>
+        <button class="info-toggle" data-info="info-tally" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-tally">
+        <p><strong>السحب (Pull-out):</strong> إن شعرت أنك عالق في لحظة تأتأة، لا تدفع أكثر. أرخِ الفك واللسان، وأكمل نفس الكلمة ببطء وسلاسة.</p>
+        <p><strong>الإلغاء (Cancellation):</strong> بعد أن تنتهي من كلمة تعثرت فيها، توقف لحظة، ثم أعد قولها بهدوء أكبر.</p>
+        <p>اضغط + كل مرة تُطبّق فيها إحدى التقنيتين على تأتؤ حقيقي، لا كتمرين وهمي.</p>
+      </div>
+      <div class="card">
+        <div class="tally-row">
+          <div class="tally-box"><div class="num" id="pullout-num">٠</div><div class="lbl">السحب</div><button class="btn" id="pullout-add">+١</button></div>
+          <div class="tally-box"><div class="num" id="cancel-num">٠</div><div class="lbl">الإلغاء</div><button class="btn" id="cancel-add">+١</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-voluntary">
+      <button class="btn back-to-hub" style="margin-bottom:16px;">‹ رجوع لتقنيات النطق</button>
+      <div class="section-title-row">
+        <h2 class="section-title">التأتأة الطوعية</h2>
+        <button class="info-toggle" data-info="info-voluntary" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-voluntary">
+        <p><strong>Voluntary Stuttering:</strong> كرر عمداً وبهدوء أول صوت من كلمة اخترتها، مرتين أو ثلاثاً، بصوت عالٍ أمام نفسك أو شخص تثق به. الهدف تقليل الخوف من التأتؤ، لا التدرب على التأتأة نفسها.</p>
+        <p>ممارسة أسبوعية لا يومية: مرتان إلى ثلاث مرات أسبوعياً كافية.</p>
+      </div>
+      <div class="card">
+        <p class="hint">اختر كلمة الآن، وكرر أول صوت منها عمداً بصوت عالٍ، ثم سجّل المحاولة.</p>
+        <button class="btn primary block" id="voluntary-log">سجّلت محاولة الآن</button>
+        <p class="cycle-info" id="voluntary-count"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-spontaneous">
+      <button class="btn back-to-hub" style="margin-bottom:16px;">‹ رجوع لتقنيات النطق</button>
+      <div class="section-title-row">
+        <h2 class="section-title">الكلام التلقائي</h2>
+        <button class="info-toggle" data-info="info-spontaneous" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-spontaneous">
+        <p><strong>لماذا هذا التمرين:</strong> قراءة نص مكتوب أسهل بكثير من الكلام الحر، ولا تضمن انتقال التحسن للمحادثة الفعلية. هذا التمرين يجسر الفجوة بين القراءة والكلام العفوي غير المُعَدّ.</p>
+        <p>هدف أسبوعي لا يومي: مرتان أسبوعياً كافيتان. لا تُعِد صياغة كلامك ذهنياً قبل البدء — التلقائية نفسها هي الهدف.</p>
+      </div>
+      <div class="card">
+        <p class="passage" id="spontaneous-prompt"></p>
+        <div class="stopwatch" id="spontaneous-stopwatch">٠:٠٠</div>
+        <button class="btn primary block" id="spontaneous-btn">ابدأ التحدث</button>
+        <div id="spontaneous-naturalness-block" style="display:none;margin-top:12px;">
+          <p class="hint" style="margin-bottom:6px;">قيّم طبيعية كلامك الآن (١ إلى ٥):</p>
+          <div class="row" id="spontaneous-naturalness-row"></div>
+        </div>
+        <p class="cycle-info" id="spontaneous-count" style="margin-top:10px;"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-mind">
+      <div class="section-title-row">
+        <h2 class="section-title">سجل الأفكار</h2>
+        <button class="info-toggle" data-info="info-thoughts" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-thoughts">
+        <p>قرابة نصف البالغين الذين يتأتؤون يعانون قلقاً اجتماعياً مصاحباً يؤثر على استمرارية أي تحسّن. سجّل فكرة قلقة راودتك قبل موقف كلامي، ثم أعد صياغتها بشكل أكثر واقعية. مرة واحدة أسبوعياً على الأقل كافية.</p>
+      </div>
+      <div class="card">
+        <input type="text" id="thought-worry" placeholder="الفكرة القلقة (مثال: سيظنون أنني غبي)" style="margin-bottom:8px;width:100%;background:var(--bg-2);border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text-hi);font-size:13.5px;">
+        <input type="text" id="thought-reframe" placeholder="إعادة الصياغة الواقعية" style="width:100%;background:var(--bg-2);border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text-hi);font-size:13.5px;">
+        <button class="btn primary block" id="thought-add" style="margin-top:10px;">حفظ</button>
+      </div>
+      <div id="thought-list"></div>
+
+      <div class="section-title-row">
+        <h2 class="section-title">الإفصاح الذاتي</h2>
+        <button class="info-toggle" data-info="info-disclosure" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-disclosure">
+        <p>قول جملة قصيرة عن تأتأتك بثقة، بدل إخفائها، يقلل الضغط الداخلي أثناء الكلام. مارس قولها بصوت عالٍ أمام المرآة أو شخص تثق به، مرة أسبوعياً على الأقل.</p>
+      </div>
+      <div class="card">
+        <p class="passage" style="margin-bottom:8px;">"أنا أتأتئ أحياناً، امنحني لحظة لإكمال كلامي."</p>
+        <p class="passage" dir="ltr" style="text-align:left;">"Sometimes I stutter — just give me a moment."</p>
+        <button class="btn block" id="disclosure-log" style="margin-top:6px;">تدربت على قولها اليوم</button>
+        <p class="cycle-info" id="disclosure-status"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-ladder">
+      <div class="section-title-row">
+        <h2 class="section-title">سلّم التعرّض المتدرج</h2>
+        <button class="info-toggle" data-info="info-ladder" aria-label="معلومات">؟</button>
+      </div>
+      <div class="info-panel" id="info-ladder">
+        <p>التعرض المتدرج يقلل القلق تراكمياً بدل مواجهة الموقف الأصعب دفعة واحدة. اعمل بالترتيب، وكرر كل خطوة قبل الانتقال للتي تليها.</p>
+        <p>مهمة أسبوعية لا يومية — محاولة واحدة حقيقية أهم من الضغط لتكرارها كل يوم.</p>
+      </div>
+      <div id="ladder-list"></div>
+      <div class="word-input-row" style="margin-top:14px;">
+        <input type="text" id="ladder-input" placeholder="أضف خطوة مخصصة لموقفك">
+        <button class="btn" id="ladder-add">إضافة</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-log">
+      <h2 class="section-title">نظرة عامة على التقدم</h2>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num" id="stat-days">٠</div><div class="lbl">أيام نشطة</div></div>
+        <div class="stat-box"><div class="num" id="stat-cycles">٠</div><div class="lbl">دورات تنفس إجمالية</div></div>
+      </div>
+
+      <h2 class="section-title">اتجاه الأداء عبر الأسابيع</h2>
+      <div class="card">
+        <p class="hint" style="margin-bottom:4px;">معدل القراءة (كلمة/دقيقة) — الخط المتقطع هو الهدف</p>
+        <svg id="wpm-chart" viewBox="0 0 300 80" style="width:100%;height:80px;display:block;"></svg>
+        <p class="hint" style="margin:16px 0 4px;">تقييم طبيعية الكلام (١ إلى ٥)</p>
+        <svg id="naturalness-chart" viewBox="0 0 300 80" style="width:100%;height:80px;display:block;"></svg>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="margin:0 0 8px;">تقرير للأخصائي</h3>
+        <p class="hint">ملخص جاهز بكل أرقامك وملاحظاتك لمشاركته مع أخصائي النطق.</p>
+        <div class="row">
+          <button class="btn" id="report-copy-btn" style="flex:1;">نسخ الملخص</button>
+          <button class="btn" id="report-download-btn" style="flex:1;">تنزيل كملف نصي</button>
+        </div>
+        <p class="hint" id="report-status" style="margin-top:8px;margin-bottom:0;"></p>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <h3 style="margin:0 0 8px;">تاريخ بدء الخطة</h3>
+        <p class="hint" style="margin-bottom:10px;">إذا توقفت لبضعة أيام، عدّل تاريخ البدء هنا بدل أن يبقى العداد متقدماً عليك.</p>
+        <input type="date" id="start-date-input" style="background:var(--bg-2);border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text-hi);font-size:13.5px;">
+      </div>
+      <h2 class="section-title">خريطة الأسابيع الستة</h2>
+      <div class="grid-cal" id="grid-cal"></div>
+      <h2 class="section-title">ملاحظة اليوم</h2>
+      <textarea class="note-area" id="note-area" placeholder="كيف كان أداؤك اليوم؟ أي موقف كان صعباً؟"></textarea>
+      <div class="card" style="margin-bottom:14px;margin-top:16px;">
+        <h3 style="margin:0 0 8px;">أضِف طليق إلى شاشتك الرئيسية</h3>
+        <p class="hint" style="margin-bottom:10px;">بعدها يفتح كأيقونة مستقلة بلا شريط متصفح.</p>
+        <div class="lang-row" style="display:flex;gap:8px;margin-bottom:12px;">
+          <button class="btn os-btn active" data-os="ios" style="flex:1;">آيفون / آيباد</button>
+          <button class="btn os-btn" data-os="android" style="flex:1;">أندرويد</button>
+        </div>
+        <ol id="os-steps" style="margin:0;padding-inline-start:20px;font-size:13px;color:var(--text-mid);line-height:2;"></ol>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="margin:0 0 8px;">تذكير المتصفح</h3>
+        <p class="hint" id="notif-hint">يعمل فقط أثناء فتح المتصفح، وليس تذكيراً في الخلفية.</p>
+        <button class="btn block" id="notif-btn">تفعيل تذكير المتصفح</button>
+      </div>
+      <div class="row" style="margin-bottom:14px;">
+        <button class="btn" id="export-btn" style="flex:1;">تصدير نسخة احتياطية</button>
+        <button class="btn" id="import-btn" style="flex:1;">استيراد نسخة احتياطية</button>
+      </div>
+      <input type="file" id="import-file" accept="application/json" style="display:none;">
+      <p class="privacy-note">
+        بياناتك محفوظة على هذا الجهاز فقط، ولا تُشارك مع أحد. كل صديق يفتح التطبيق على جهازه يحصل تلقائياً على تقدمه الخاص المنفصل.
+        <br><span id="edit-name-link" style="text-decoration:underline;cursor:pointer;">تعديل الاسم</span>
+        ·
+        <span id="reset-link" style="text-decoration:underline;cursor:pointer;">إعادة تعيين كل البيانات</span>
+      </p>
+    </section>
+
+  </main>
+
+  <nav class="bottomnav">
+    <button class="navbtn active" data-view="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      اليوم
+    </button>
+    <button class="navbtn" data-view="breathing">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="6"/><circle cx="16" cy="12" r="3.2"/></svg>
+      التنفس
+    </button>
+    <button class="navbtn" data-view="techniques">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5z"/></svg>
+      النطق
+    </button>
+    <button class="navbtn" data-view="mind">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11c.6.5 1 1.2 1 2h4c0-.8.4-1.5 1-2a6 6 0 0 0-3-11z"/></svg>
+      العقلي
+    </button>
+    <button class="navbtn" data-view="ladder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V14M9 20V10M14 20V6M19 20V2"/></svg>
+      السلّم
+    </button>
+    <button class="navbtn" data-view="log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+      السجل
+    </button>
+  </nav>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'stutter_intensive_plan_v1';
+const toAr = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const MS_DAY = 86400000;
+const TARGET_WPM = 55;
+const BREATH_TARGET = 10;
+const EASY_TARGET = 10;
+const LIGHT_TARGET = 10;
+
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function addDays(dateStr, n){ const d=new Date(dateStr+'T00:00:00'); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dayDiff(a,b){ return Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00'))/MS_DAY); }
+
+const defaultLadder = () => ([
+  {id:1, label:'القراءة بصوت عالٍ بمفردك', completed:false, date:null},
+  {id:2, label:'التحدث أمام شخص واحد تثق به', completed:false, date:null},
+  {id:3, label:'شرح أمام شخصين إلى ثلاثة', completed:false, date:null},
+  {id:4, label:'عرض حالة سريرية أمام مجموعة صغيرة (٤-٦ أشخاص)', completed:false, date:null},
+  {id:5, label:'عرض أمام مجموعة أكبر أو أقل إلفة', completed:false, date:null},
+  {id:6, label:'عرض بضغط زمني (محاكاة الجولة السريرية)', completed:false, date:null},
+]);
+
+const passages = [
+  { text:'يعمل القلب كمضخة مستمرة، تنقل الدم المحمل بالأوكسجين إلى جميع أنسجة الجسم عبر شبكة معقدة من الأوعية الدموية. كل نبضة تمثل دورة كاملة من الانقباض والانبساط، تتكرر آلاف المرات يومياً دون توقف.', words:[{text:'القلب',category:'plosive'},{text:'مستمرة',category:'nasal'}] },
+  { text:'تعمل الرئتان على تبادل الغازات بين الهواء المستنشق والدم، حيث يدخل الأوكسجين إلى مجرى الدم بينما يخرج ثاني أوكسيد الكربون. هذا التبادل يحدث داخل ملايين الأكياس الهوائية الصغيرة المسماة الحويصلات.', words:[{text:'الرئتان',category:'other'},{text:'الحويصلات',category:'fricative'}] },
+  { text:'تقوم الكليتان بتنقية الدم من الفضلات والسوائل الزائدة، وتحافظان على توازن الأملاح والماء في الجسم. يمر الدم عبرهما مرات عديدة يومياً، ويُطرح الفائض على هيئة بول.', words:[{text:'الكليتان',category:'plosive'},{text:'الفضلات',category:'fricative'}] },
+  { text:'ينقل الجهاز العصبي الإشارات بين الدماغ وبقية الجسم بسرعة كبيرة عبر خلايا متخصصة تسمى العصبونات. هذه الإشارات تتحكم في الحركة والإحساس والتفكير في آن واحد.', words:[{text:'بسرعة',category:'plosive'},{text:'العصبونات',category:'other'}] },
+  { text:'يدافع الجهاز المناعي عن الجسم ضد الميكروبات الغازية من خلال خلايا وأجسام مضادة متخصصة. عند دخول عامل ممرض، يتعرف الجهاز عليه ويُنتج استجابة دقيقة لمواجهته.', words:[{text:'يدافع',category:'other'},{text:'الميكروبات',category:'nasal'}] },
+  { text:'يبدأ الجهاز الهضمي عمله من الفم، حيث تُطحن الأطعمة وتُخلط باللعاب، ثم تنتقل عبر المريء إلى المعدة لتُهضم بالأحماض والإنزيمات قبل أن تصل الأمعاء لامتصاص العناصر الغذائية.', words:[{text:'الهضمي',category:'fricative'},{text:'تُطحن',category:'plosive'}] }
+];
+const passagesEn = [
+  { text:'The physician palpated the patient\'s abdomen and detected mild tenderness in the right upper quadrant.', words:[{text:'physician',category:'fricative'},{text:'palpated',category:'plosive'}] },
+  { text:'Prolonged exposure to uncontrolled hypertension can gradually damage the walls of small blood vessels throughout the body.', words:[{text:'hypertension',category:'fricative'},{text:'vessels',category:'other'}] },
+  { text:'The attending clinician suspected an underlying pulmonary embolism given the sudden onset of pleuritic chest pain.', words:[{text:'pulmonary',category:'plosive'},{text:'embolism',category:'other'}] },
+  { text:'Bilateral crackles were audible on auscultation, consistent with early pulmonary edema.', words:[{text:'bilateral',category:'plosive'},{text:'auscultation',category:'other'}] },
+  { text:'The treatment plan included prophylactic anticoagulation to reduce the risk of thromboembolic complications.', words:[{text:'prophylactic',category:'plosive'},{text:'thromboembolic',category:'fricative'}] },
+  { text:'A thorough differential diagnosis should always precede any definitive therapeutic intervention.', words:[{text:'differential',category:'fricative'},{text:'therapeutic',category:'other'}] }
+];
+
+const drillTiersAr = {
+  easyonset: [
+    ['أنا','إلى','أول','اليوم','أمس','عندما','أريد','ابتسامة','آخر','أساس'],
+    ['أنا أريد','إلى الأمام','أول مرة','اليوم أفضل','عندما أتكلم','آخر أمل'],
+    ['أنا أريد أن أتكلم بثقة','اليوم أفضل بكثير من أمس','عندما أتكلم أبطئ عمداً وبثبات']
+  ],
+  lightcontact: [
+    ['باب','تفاح','دواء','كتاب','قلم','بيت','تمرين','درس','كلب','قطة'],
+    ['باب البيت','كتاب جديد','قلم أزرق','درس صعب','دواء مفيد'],
+    ['فتحت باب البيت بهدوء','قرأت كتاباً جديداً بالكامل','أخذت الدواء في وقته المحدد']
+  ]
+};
+const drillTiersEn = {
+  easyonset: [
+    ['apple','easy','orange','always','after','open','eleven','under','ocean','area'],
+    ['easy answer','open area','after eleven','always ask','under water'],
+    ['I always ask an easy question','Open the area after eleven o\'clock']
+  ],
+  lightcontact: [
+    ['paper','table','doctor','cotton','garden','baby','ticket','duck','pen','tiger'],
+    ['paper ticket','garden table','baby doctor','cotton pen'],
+    ['The doctor gave me a paper ticket','I planted cotton in the garden']
+  ]
+};
+const tierLabels = ['كلمات مفردة','عبارات قصيرة','جمل كاملة'];
+function drillTierFor(idx){ return idx<=14?0: idx<=28?1:2; }
+
+const spontaneousPromptsAr = [
+  'تحدث لمدة دقيقة عن يومك حتى الآن، دون كتابة أي شيء مسبقاً.',
+  'صف حالة سريرية بسيطة من الذاكرة، كأنك تشرحها لزميل.',
+  'اشرح موضوعاً طبياً بسيطاً لشخص لا علاقة له بالطب.',
+  'تحدث عن هدف تريد تحقيقه هذا الأسبوع ولماذا يهمك.',
+  'صف مكاناً تحب الذهاب إليه ولماذا تحديداً.'
+];
+const spontaneousPromptsEn = [
+  'Talk for one minute about your day so far, with no preparation.',
+  'Describe a simple clinical case from memory, as if explaining it to a colleague.',
+  'Explain a simple medical topic to someone with no medical background.',
+  'Talk about a goal you want to achieve this week and why it matters to you.',
+  'Describe a place you enjoy visiting and why.'
+];
+
+let state = null;
+let previousTaskDone = {};
+
+function defaultState(){
+  return { startDate: todayStr(), days:{}, words:[], ladder: defaultLadder(), readingLang:'ar', profileName:'' };
+}
+
+function migrateDay(rec){
+  if(rec.calmCycles===undefined) rec.calmCycles = rec.breathingCycles || 0;
+  if(rec.speechCycles===undefined) rec.speechCycles = 0;
+  if(rec.readingWPM===undefined) rec.readingWPM = null;
+  if(rec.readingNaturalness===undefined) rec.readingNaturalness = null;
+  if(!rec.focusTechniques) rec.focusTechniques = [];
+  if(!rec.practicedWordIds) rec.practicedWordIds = [];
+  if(!rec.autoWordsPracticed) rec.autoWordsPracticed = [];
+  if(rec.pullOut===undefined) rec.pullOut = 0;
+  if(rec.cancellation===undefined) rec.cancellation = 0;
+  if(rec.easyOnsetCount===undefined) rec.easyOnsetCount = 0;
+  if(rec.lightContactCount===undefined) rec.lightContactCount = 0;
+  if(rec.voluntaryCount===undefined) rec.voluntaryCount = 0;
+  if(!rec.thoughts) rec.thoughts = [];
+  if(rec.selfDisclosurePracticed===undefined) rec.selfDisclosurePracticed = false;
+  if(rec.readingDone===undefined) rec.readingDone = false;
+  if(rec.spontaneousCount===undefined) rec.spontaneousCount = 0;
+  if(rec.spontaneousNaturalness===undefined) rec.spontaneousNaturalness = null;
+  if(rec.anxietyBefore===undefined) rec.anxietyBefore = null;
+  if(rec.anxietyAfter===undefined) rec.anxietyAfter = null;
+  if(rec.note===undefined) rec.note = '';
+  return rec;
+}
+function getDay(dateStr){
+  if(!state.days[dateStr]) state.days[dateStr] = {};
+  return migrateDay(state.days[dateStr]);
+}
+
+async function persist(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.error('save failed', e); }
+}
+async function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? JSON.parse(raw) : defaultState();
+  }catch(e){ state = defaultState(); }
+  if(!state.words) state.words = [];
+  if(!state.ladder) state.ladder = defaultLadder();
+  if(!state.readingLang) state.readingLang = 'ar';
+  if(!state.profileName) state.profileName = '';
+  if(!state.days) state.days = {};
+  Object.keys(state.days).forEach(k=>migrateDay(state.days[k]));
+  await persist();
+  renderAll();
+  maybeAskName();
+}
+function maybeAskName(){ if(!state.profileName) document.getElementById('onboard-overlay').style.display='flex'; }
+document.getElementById('onboard-start-btn').addEventListener('click', ()=>{
+  const val = document.getElementById('onboard-name-input').value.trim();
+  state.profileName = val || 'صديقنا';
+  persist(); renderAll();
+  document.getElementById('onboard-overlay').style.display='none';
+});
+document.getElementById('edit-name-link').addEventListener('click', ()=>{
+  document.getElementById('onboard-name-input').value = state.profileName||'';
+  document.getElementById('onboard-overlay').style.display='flex';
+});
+
+/* ---------- navigation ---------- */
+const navParent = { reading:'techniques', easyonset:'techniques', lightcontact:'techniques', prepset:'techniques', tally:'techniques', voluntary:'techniques', spontaneous:'techniques' };
+document.querySelectorAll('.navbtn').forEach(btn=>{ btn.addEventListener('click', ()=> switchView(btn.dataset.view)); });
+document.querySelectorAll('.back-to-hub').forEach(btn=>{ btn.addEventListener('click', ()=> switchView('techniques')); });
+
+function switchView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  const navKey = navParent[name] || name;
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active', b.dataset.view===navKey));
+  if(name==='log') renderLog();
+  if(name==='breathing') renderBreathing();
+  if(name==='techniques') renderTechHub();
+  if(name==='reading') renderReading();
+  if(name==='easyonset') renderEasyOnset();
+  if(name==='lightcontact') renderLightContact();
+  if(name==='prepset') renderPrepset();
+  if(name==='tally') renderTally();
+  if(name==='voluntary') renderVoluntary();
+  if(name==='spontaneous') renderSpontaneous();
+  if(name==='mind') renderMind();
+}
+
+document.querySelectorAll('.info-toggle').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ document.getElementById(btn.dataset.info).classList.toggle('open'); });
+});
+
+/* ---------- weekly helpers ---------- */
+function weeklySum(field){
+  let total = 0;
+  for(let i=0;i<7;i++){ const rec = state.days[addDays(todayStr(),-i)]; if(rec) total += (rec[field]||0); }
+  return total;
+}
+function mindDoneThisWeek(){
+  for(let i=0;i<7;i++){ const rec = state.days[addDays(todayStr(),-i)]; if(rec && ((rec.thoughts&&rec.thoughts.length>0) || rec.selfDisclosurePracticed)) return true; }
+  return false;
+}
+
+/* ---------- today view ---------- */
+function dayIndexToday(){ return Math.min(42, Math.max(1, dayDiff(state.startDate, todayStr())+1)); }
+function phaseFor(idx){
+  if(idx<=7) return {name:'المرحلة الأولى: إعادة التفعيل', desc:'تأسيس التنفس والتقنيات قبل الانتقال للتعرض الفعلي.'};
+  if(idx<=28) return {name:'المرحلة الثانية: الدمج والتعرض المتدرج', desc:'دمج التقنيات مع تعرض تدريجي لمواقف كلامية أصعب.'};
+  if(idx<=42) return {name:'المرحلة الثالثة: المحاكاة الكاملة', desc:'محاكاة السياق الجماهيري الفعلي مع ضغط زمني خفيف.'};
+  return {name:'مرحلة الصيانة', desc:'التزم بثلاث جلسات أسبوعياً فقط: قراءة واحدة بالكلام المُطال، محاولة واحدة من سلّم التعرض، وتسجيل صوتي للمراجعة الذاتية — لا حاجة للوتيرة اليومية الكاملة.'};
+}
+
+function renderToday(){
+  const idx = dayIndexToday();
+  const phase = phaseFor(idx);
+  document.getElementById('hero-greeting').textContent = state.profileName ? ('أهلاً، '+state.profileName) : '';
+  document.getElementById('day-count').textContent = 'اليوم ' + toAr(idx) + ' من ٤٢';
+  document.getElementById('phase-name').textContent = phase.name;
+  document.getElementById('phase-desc').textContent = phase.desc;
+
+  const d = getDay(todayStr());
+  const breathTotal = d.calmCycles + d.speechCycles;
+  const breathingDone = breathTotal >= BREATH_TARGET;
+  const techFlags = [d.readingDone, d.easyOnsetCount>0, d.lightContactCount>0, (d.practicedWordIds.length>0||d.autoWordsPracticed.length>0), (d.pullOut>0||d.cancellation>0)];
+  const techTouched = techFlags.filter(Boolean).length;
+  const techniqueDone = techTouched>=2;
+  const mindDoneWeek = mindDoneThisWeek();
+  const voluntaryWeek = weeklySum('voluntaryCount');
+  const voluntaryDoneWeek = voluntaryWeek>=2;
+  const spontaneousWeek = weeklySum('spontaneousCount');
+  const spontaneousDoneWeek = spontaneousWeek>=2;
+  const showExposure = idx>7;
+  const exposureDoneWeek = state.ladder.some(l=>l.date && l.date>=addDays(todayStr(),-6));
+
+  let tasks = [
+    {key:'breathing', title:'تمارين التنفس', sub: toAr(breathTotal)+' / '+toAr(BREATH_TARGET)+' دورات اليوم', done: breathingDone, view:'breathing'},
+    {key:'techniques', title:'تقنيات النطق', sub: toAr(techTouched)+' من ٥ تقنيات اليوم', done: techniqueDone, view:'techniques'},
+    {key:'spontaneous', title:'الكلام التلقائي', sub: toAr(spontaneousWeek)+' / ٢ هذا الأسبوع', done: spontaneousDoneWeek, view:'spontaneous'},
+    {key:'mind', title:'الجانب الفكري', sub: mindDoneWeek?'أُنجزت هذا الأسبوع':'مهمة أسبوعية، لا يومية', done: mindDoneWeek, view:'mind'},
+    {key:'voluntary', title:'التأتأة الطوعية', sub: toAr(voluntaryWeek)+' / ٢ هذا الأسبوع', done: voluntaryDoneWeek, view:'voluntary'},
+  ];
+  if(showExposure) tasks.push({key:'exposure', title:'التعرض المتدرج', sub: exposureDoneWeek?'أُنجزت هذا الأسبوع':'مهمة أسبوعية، لا يومية', done: exposureDoneWeek, view:'ladder'});
+
+  const list = document.getElementById('today-checklist');
+  list.innerHTML = '';
+  tasks.forEach(t=>{
+    const justDone = t.done && previousTaskDone[t.key]===false;
+    const el = document.createElement('div');
+    el.className = 'check-item' + (t.done?' done':'') + (justDone?' just-done':'');
+    el.innerHTML = `<div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#062421" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div><div class="check-text"><div class="check-title">${t.title}</div><div class="check-sub">${t.sub}</div></div><div class="chev">‹</div>`;
+    el.addEventListener('click', ()=>switchView(t.view));
+    list.appendChild(el);
+    previousTaskDone[t.key] = t.done;
+  });
+
+  const doneCount = tasks.filter(t=>t.done).length;
+  const pct = Math.round((doneCount/tasks.length)*100);
+  const circumference = 238.76;
+  document.getElementById('ring-fg').style.strokeDashoffset = circumference - (pct/100)*circumference;
+  document.getElementById('ring-label').textContent = toAr(pct)+'٪';
+  document.getElementById('streak-label').textContent = 'متتالية: ' + toAr(computeStreak()) + ' يوم';
+
+  const banner = document.getElementById('evening-banner');
+  const hourNow = new Date().getHours();
+  if(pct<100 && hourNow>=20){ banner.style.display='block'; banner.textContent = 'الوقت يمر — بقي ' + toAr(tasks.length-doneCount) + ' مهمة لإكمال يومك قبل النوم.'; }
+  else banner.style.display='none';
+
+  renderAnxietyRows(d);
+  renderDailyReview(d);
+}
+
+function renderAnxietyRows(d){
+  const beforeRow = document.getElementById('anxiety-before-row');
+  const afterRow = document.getElementById('anxiety-after-row');
+  beforeRow.innerHTML=''; afterRow.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const b1=document.createElement('button');
+    b1.className='btn'+(d.anxietyBefore===i?' primary':''); b1.style.flex='1'; b1.textContent=toAr(i);
+    b1.addEventListener('click', ()=>{ d.anxietyBefore=i; persist(); renderAnxietyRows(d); renderDailyReview(d); });
+    beforeRow.appendChild(b1);
+    const b2=document.createElement('button');
+    b2.className='btn'+(d.anxietyAfter===i?' primary':''); b2.style.flex='1'; b2.textContent=toAr(i);
+    b2.addEventListener('click', ()=>{ d.anxietyAfter=i; persist(); renderAnxietyRows(d); renderDailyReview(d); });
+    afterRow.appendChild(b2);
+  }
+}
+
+function renderDailyReview(d){
+  const card = document.getElementById('daily-review-card');
+  const items = [];
+  const breathTotal = d.calmCycles + d.speechCycles;
+  if(breathTotal===0) items.push({ok:false, text:'لم تبدأ تمرين التنفس بعد اليوم.'});
+  else if(breathTotal<BREATH_TARGET) items.push({ok:false, text:'أكملت '+toAr(breathTotal)+' دورة من أصل '+toAr(BREATH_TARGET)+'.'});
+  else items.push({ok:true, text:'أكملت هدف التنفس الكامل ('+toAr(breathTotal)+' دورة).'});
+
+  const techFlags = [d.readingDone, d.easyOnsetCount>0, d.lightContactCount>0, (d.practicedWordIds.length>0||d.autoWordsPracticed.length>0), (d.pullOut>0||d.cancellation>0)];
+  const techTouched = techFlags.filter(Boolean).length;
+  if(techTouched===0) items.push({ok:false, text:'لم تُجرّب أي تقنية نطق اليوم بعد.'});
+  else if(techTouched===1) items.push({ok:false, text:'جرّبت تقنية واحدة فقط. ادمج تقنية ثانية معها لتقارن الإحساس بينهما.'});
+  else items.push({ok:true, text:'جرّبت '+toAr(techTouched)+' تقنيات نطق اليوم — هذا يبني إحساسك بما يناسبك فعلياً.'});
+
+  if(d.readingDone && d.readingWPM){
+    if(d.readingWPM > TARGET_WPM*1.3) items.push({ok:false, text:'قرأت بمعدل ~'+toAr(Math.round(d.readingWPM))+' كلمة/دقيقة، أسرع من الإيقاع المستهدف.'});
+    else items.push({ok:true, text:'إيقاع قراءتك (~'+toAr(Math.round(d.readingWPM))+' كلمة/دقيقة) قريب من المطلوب.'});
+  }
+  if(d.readingNaturalness && d.readingNaturalness<=2) items.push({ok:false, text:'قيّمت طبيعية كلامك منخفضة — قد تكون تُبطئ أكثر من اللازم، ابحث عن التوازن غداً.'});
+
+  const techCount = d.pullOut + d.cancellation;
+  if(techCount===0) items.push({ok:false, text:'لم تُسجّل أي تطبيق فعلي للسحب أو الإلغاء على تأتؤ حقيقي اليوم.'});
+  else items.push({ok:true, text:'طبّقت السحب أو الإلغاء '+toAr(techCount)+' مرة على تأتؤ حقيقي.'});
+
+  if(!mindDoneThisWeek()) items.push({ok:false, text:'لم تسجّل فكرة أو تتدرب على الإفصاح الذاتي هذا الأسبوع.'});
+  const weeklyVol = weeklySum('voluntaryCount');
+  if(weeklyVol<2) items.push({ok:false, text:'مارست التأتأة الطوعية '+toAr(weeklyVol)+' مرة فقط هذا الأسبوع من أصل مرتين مستهدفتين.'});
+  const weeklySpon = weeklySum('spontaneousCount');
+  if(weeklySpon<2) items.push({ok:false, text:'مارست الكلام التلقائي '+toAr(weeklySpon)+' مرة فقط هذا الأسبوع — هذا الجسر الحقيقي نحو الكلام الفعلي.'});
+
+  if(d.anxietyBefore && d.anxietyAfter){
+    if(d.anxietyAfter < d.anxietyBefore) items.push({ok:true, text:'انخفض قلقك من '+toAr(d.anxietyBefore)+' إلى '+toAr(d.anxietyAfter)+' بعد التمرين — مؤشر ممتاز.'});
+    else if(d.anxietyAfter > d.anxietyBefore) items.push({ok:false, text:'ارتفع قلقك من '+toAr(d.anxietyBefore)+' إلى '+toAr(d.anxietyAfter)+' بعد التمرين. تابع الملاحظة عبر الأيام قبل الحكم.'});
+    else items.push({ok:true, text:'قلقك ثابت عند '+toAr(d.anxietyAfter)+' قبل التمرين وبعده.'});
+  } else if(!d.anxietyBefore){
+    items.push({ok:false, text:'لم تُقيّم قلقك اليوم بعد — قيّمه قبل التمرين وبعده لترى الأثر الفعلي.'});
+  }
+
+  card.innerHTML = items.map(it=>
+    '<div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;">'+
+    '<span style="flex-shrink:0;margin-top:5px;width:8px;height:8px;border-radius:50%;background:'+(it.ok?'var(--teal)':'var(--amber)')+';"></span>'+
+    '<span style="font-size:13px;color:var(--text-mid);line-height:1.6;">'+it.text+'</span></div>'
+  ).join('');
+}
+
+function computeStreak(){
+  let streak = 0; let cursor = todayStr();
+  while(true){
+    const rec = state.days[cursor];
+    if(rec && ((rec.calmCycles||0)+(rec.speechCycles||0)>0 || rec.readingDone || rec.pullOut>0 || rec.cancellation>0 || (rec.practicedWordIds&&rec.practicedWordIds.length>0) || (rec.easyOnsetCount||0)>0 || (rec.lightContactCount||0)>0)){
+      streak++; cursor = addDays(cursor,-1);
+    } else break;
+  }
+  return streak;
+}
+
+/* ---------- breathing ---------- */
+const patterns = { calm:{inhale:4,hold:4,exhale:6}, speech:{inhale:4,hold:2,exhale:8} };
+const phaseNamesAr = {inhale:'شهيق',hold:'حبس النفس',exhale:'زفير'};
+const phaseInstructions = { inhale:'خذ نفساً بطيئاً من الأنف حتى تنتفخ منطقة البطن', hold:'احبس الهواء بهدوء دون شد في الحلق', exhale:'أخرج الهواء ببطء من الفم حتى تفرغ الرئتان تقريباً' };
+const phaseScale = {inhale:1.28,hold:1.28,exhale:0.85};
+const phaseOrder = ['inhale','hold','exhale'];
+let currentPattern = 'calm'; let breathRunning = false; let breathTimeout=null, breathInterval=null;
+const circleEl = document.getElementById('breath-circle');
+const phaseEl = document.getElementById('breath-phase');
+const instructionEl = document.getElementById('phase-instruction');
+const timerEl = document.getElementById('breath-timer');
+const playBtn = document.getElementById('breath-play');
+const resetBtn = document.getElementById('breath-reset');
+
+document.querySelectorAll('.pattern-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    currentPattern = btn.dataset.pattern;
+    document.querySelectorAll('.pattern-btn').forEach(b=>b.classList.toggle('active', b===btn));
+    if(breathRunning) stopBreathing();
+  });
+});
+function startPhase(key){
+  const dur = patterns[currentPattern][key];
+  circleEl.style.transitionDuration = dur+'s';
+  circleEl.style.transform = 'scale('+phaseScale[key]+')';
+  phaseEl.textContent = phaseNamesAr[key];
+  instructionEl.textContent = phaseInstructions[key];
+  let remaining = dur;
+  timerEl.textContent = toAr(remaining);
+  clearInterval(breathInterval);
+  breathInterval = setInterval(()=>{ remaining -= 1; if(remaining>0) timerEl.textContent = toAr(remaining); else clearInterval(breathInterval); },1000);
+  breathTimeout = setTimeout(()=>{
+    if(!breathRunning) return;
+    const idx = phaseOrder.indexOf(key); const next = (idx+1)%phaseOrder.length;
+    if(next===0){
+      const d = getDay(todayStr());
+      if(currentPattern==='calm') d.calmCycles += 1; else d.speechCycles += 1;
+      persist(); updateBreathCounters();
+    }
+    startPhase(phaseOrder[next]);
+  }, dur*1000);
+}
+function stopBreathing(){ breathRunning=false; clearTimeout(breathTimeout); clearInterval(breathInterval); playBtn.textContent='بدء'; }
+playBtn.addEventListener('click', ()=>{
+  if(breathRunning){ stopBreathing(); phaseEl.textContent='متوقف'; instructionEl.textContent=''; }
+  else{ breathRunning=true; playBtn.textContent='إيقاف'; startPhase('inhale'); }
+});
+resetBtn.addEventListener('click', ()=>{
+  stopBreathing(); circleEl.style.transitionDuration='.5s'; circleEl.style.transform='scale(1)';
+  phaseEl.textContent='جاهز'; timerEl.textContent='٠'; instructionEl.textContent='';
+});
+function updateBreathCounters(){
+  const d = getDay(todayStr());
+  document.getElementById('calm-count').textContent = toAr(d.calmCycles);
+  document.getElementById('speech-count').textContent = toAr(d.speechCycles);
+  const total = d.calmCycles + d.speechCycles;
+  document.getElementById('cycle-info').textContent = 'دورات اليوم: '+toAr(total)+' / '+toAr(BREATH_TARGET)+' — الهدف اليومي المشترك';
+  const banner = document.getElementById('breath-complete-banner');
+  if(total>=BREATH_TARGET){
+    banner.style.display='block';
+    banner.innerHTML = 'أحسنت! أكملت هدف التنفس لهذا اليوم. <span class="link" id="breath-back-btn">العودة للوحة اليوم</span>';
+    const b = document.getElementById('breath-back-btn'); if(b) b.addEventListener('click', ()=>switchView('today'));
+  } else banner.style.display='none';
+  renderToday();
+}
+function renderBreathing(){ updateBreathCounters(); }
+
+/* ---------- techniques hub ---------- */
+const techMeta = [
+  {id:'reading', title:'الكلام المُطال', sub:'قراءة بإيقاع بطيء متحكَّم به'},
+  {id:'easyonset', title:'البدء اللين', sub:'انزلاق تدريجي عند بدء الكلمة'},
+  {id:'lightcontact', title:'التماس المفصلي الخفيف', sub:'تقليل الضغط عند الحروف الساكنة'},
+  {id:'prepset', title:'الإعداد المسبق', sub:'التعامل مع الكلمة الصعبة قبل الوصول إليها'},
+  {id:'tally', title:'السحب والإلغاء', sub:'تعديل لحظة التأتأة نفسها'},
+  {id:'voluntary', title:'التأتأة الطوعية', sub:'تقليل الخوف من التأتأة عمداً'},
+  {id:'spontaneous', title:'الكلام التلقائي', sub:'كلام غير مُعَدّ، لا نص مكتوب'}
+];
+function renderTechHub(){
+  const d = getDay(todayStr());
+  const doneMap = {
+    reading: d.readingDone, easyonset: d.easyOnsetCount>=EASY_TARGET, lightcontact: d.lightContactCount>=LIGHT_TARGET,
+    prepset: (d.practicedWordIds.length>0||d.autoWordsPracticed.length>0), tally: (d.pullOut>0||d.cancellation>0), voluntary: d.voluntaryCount>0,
+    spontaneous: weeklySum('spontaneousCount')>=2
+  };
+  const list = document.getElementById('tech-hub-list');
+  list.innerHTML = '';
+  techMeta.forEach(t=>{
+    const el = document.createElement('div');
+    el.className = 'check-item'+(doneMap[t.id]?' done':'');
+    el.innerHTML = `<div class="check-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#062421" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div><div class="check-text"><div class="check-title">${t.title}</div><div class="check-sub">${t.sub}</div></div><div class="chev">‹</div>`;
+    el.addEventListener('click', ()=>switchView(t.id));
+    list.appendChild(el);
+  });
+}
+
+/* ---------- reading ---------- */
+function currentPassage(){
+  const idx = dayIndexToday();
+  const arr = state.readingLang === 'en' ? passagesEn : passages;
+  return arr[(idx-1) % arr.length];
+}
+let readingActive = false, readingStartTime = null, readingTicker = null;
+const focusOptions = [ {id:'breathing', label:'التنفس'}, {id:'easyonset', label:'البدء اللين'}, {id:'lightcontact', label:'التماس الخفيف'}, {id:'prepset', label:'الإعداد المسبق'} ];
+function renderFocusRow(){
+  const d = getDay(todayStr());
+  const row = document.getElementById('focus-row');
+  row.innerHTML = '';
+  focusOptions.forEach(f=>{
+    const btn = document.createElement('button');
+    btn.className = 'btn lang-btn'+(d.focusTechniques.includes(f.id)?' active':'');
+    btn.textContent = f.label;
+    btn.addEventListener('click', ()=>{
+      const i = d.focusTechniques.indexOf(f.id);
+      if(i===-1) d.focusTechniques.push(f.id); else d.focusTechniques.splice(i,1);
+      persist(); renderFocusRow();
+    });
+    row.appendChild(btn);
+  });
+}
+function renderNaturalnessRow(){
+  const row = document.getElementById('naturalness-row');
+  if(row.children.length) return;
+  for(let i=1;i<=5;i++){
+    const btn = document.createElement('button');
+    btn.className='btn'; btn.style.flex='1'; btn.textContent=toAr(i);
+    btn.addEventListener('click', ()=>{
+      const d = getDay(todayStr()); d.readingNaturalness = i; persist();
+      document.getElementById('naturalness-block').style.display='none';
+      renderToday();
+    });
+    row.appendChild(btn);
+  }
+}
+function renderReading(){
+  const p = currentPassage();
+  const passageEl = document.getElementById('reading-passage');
+  passageEl.textContent = p.text;
+  passageEl.style.direction = state.readingLang === 'en' ? 'ltr' : 'rtl';
+  passageEl.style.textAlign = state.readingLang === 'en' ? 'left' : 'right';
+  document.querySelectorAll('.lang-btn[data-lang]').forEach(b=>b.classList.toggle('active', b.dataset.lang===state.readingLang));
+  const wordCount = p.text.trim().split(/\s+/).length;
+  const expected = Math.round(wordCount/TARGET_WPM*60);
+  document.getElementById('reading-target').textContent = 'عدد الكلمات: '+toAr(wordCount)+' — الوقت المقترح: حوالي '+toAr(expected)+' ثانية أو أكثر.';
+  if(!readingActive){
+    document.getElementById('reading-stopwatch').textContent = '٠:٠٠';
+    document.getElementById('reading-btn').textContent = 'ابدأ القراءة';
+  }
+  renderFocusRow();
+  renderNaturalnessRow();
+}
+document.querySelectorAll('.lang-btn[data-lang]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ state.readingLang = btn.dataset.lang; persist(); renderReading(); renderPrepset(); });
+});
+document.getElementById('reading-btn').addEventListener('click', function(){
+  if(!readingActive){
+    readingActive = true; readingStartTime = Date.now();
+    this.textContent = 'أنهيت القراءة';
+    document.getElementById('reading-feedback').style.display='none';
+    document.getElementById('naturalness-block').style.display='none';
+    readingTicker = setInterval(()=>{
+      const elapsed = Math.floor((Date.now()-readingStartTime)/1000);
+      const m = Math.floor(elapsed/60), s = elapsed%60;
+      document.getElementById('reading-stopwatch').textContent = toAr(m)+':'+toAr(String(s).padStart(2,'0'));
+    }, 250);
+  } else {
+    readingActive = false; clearInterval(readingTicker);
+    const elapsedSec = Math.max(1, (Date.now()-readingStartTime)/1000);
+    const p = currentPassage();
+    const wordCount = p.text.trim().split(/\s+/).length;
+    const expected = wordCount/TARGET_WPM*60;
+    const wpm = wordCount/(elapsedSec/60);
+    const d = getDay(todayStr());
+    d.readingDone = true; d.readingWPM = wpm;
+    persist();
+    const fb = document.getElementById('reading-feedback');
+    fb.style.display='block';
+    if(elapsedSec < expected*0.65) fb.textContent = 'قرأت بسرعة أكبر من اللازم (~'+toAr(Math.round(wpm))+' كلمة/دقيقة). أعد المحاولة أبطأ.';
+    else fb.textContent = 'إيقاع جيد (~'+toAr(Math.round(wpm))+' كلمة/دقيقة). استمر على هذا التحكم.';
+    document.getElementById('naturalness-block').style.display='block';
+    this.textContent = 'أعد القراءة';
+    renderToday();
+  }
+});
+
+/* ---------- easy onset / light contact drills ---------- */
+let easyOnsetIndex = 0, lightContactIndex = 0;
+function renderEasyOnset(){
+  const tier = drillTierFor(dayIndexToday());
+  const words = (state.readingLang==='en' ? drillTiersEn.easyonset : drillTiersAr.easyonset)[tier];
+  document.getElementById('easyonset-tier').textContent = 'المستوى الحالي: '+tierLabels[tier];
+  document.getElementById('easyonset-word').textContent = words[easyOnsetIndex % words.length];
+  const d = getDay(todayStr());
+  document.getElementById('easyonset-count').textContent = 'مورست اليوم: '+toAr(d.easyOnsetCount)+' / '+toAr(EASY_TARGET);
+}
+document.getElementById('easyonset-next').addEventListener('click', ()=>{
+  const d = getDay(todayStr()); d.easyOnsetCount++; easyOnsetIndex++;
+  persist(); renderEasyOnset(); renderToday();
+});
+function renderLightContact(){
+  const tier = drillTierFor(dayIndexToday());
+  const words = (state.readingLang==='en' ? drillTiersEn.lightcontact : drillTiersAr.lightcontact)[tier];
+  document.getElementById('lightcontact-tier').textContent = 'المستوى الحالي: '+tierLabels[tier];
+  document.getElementById('lightcontact-word').textContent = words[lightContactIndex % words.length];
+  const d = getDay(todayStr());
+  document.getElementById('lightcontact-count').textContent = 'مورست اليوم: '+toAr(d.lightContactCount)+' / '+toAr(LIGHT_TARGET);
+}
+document.getElementById('lightcontact-next').addEventListener('click', ()=>{
+  const d = getDay(todayStr()); d.lightContactCount++; lightContactIndex++;
+  persist(); renderLightContact(); renderToday();
+});
+
+/* ---------- prep-set ---------- */
+function renderAutoWords(p){
+  const d = getDay(todayStr());
+  const list = document.getElementById('auto-word-list');
+  list.innerHTML = '';
+  p.words.forEach((w,i)=>{
+    const practiced = d.autoWordsPracticed.includes(i);
+    const row = document.createElement('div');
+    row.className = 'word-row'+(practiced?' practiced':'');
+    row.innerHTML = `<span class="word-text">${w.text}</span><button class="btn word-btn practice-btn">${practiced?'تم اليوم ✓':'تدربت'}</button>`;
+    row.querySelector('.practice-btn').addEventListener('click', ()=>{
+      const idx2 = d.autoWordsPracticed.indexOf(i);
+      if(idx2===-1) d.autoWordsPracticed.push(i); else d.autoWordsPracticed.splice(idx2,1);
+      persist(); renderAutoWords(p); renderToday();
+    });
+    list.appendChild(row);
+  });
+}
+const wordCategories = [ {id:'plosive', label:'انفجاري'}, {id:'fricative', label:'احتكاكي'}, {id:'nasal', label:'أنفي'}, {id:'other', label:'أخرى'} ];
+document.getElementById('word-add').addEventListener('click', addWord);
+document.getElementById('word-input').addEventListener('keydown', e=>{ if(e.key==='Enter') addWord(); });
+function addWord(){
+  const input = document.getElementById('word-input');
+  const catSelect = document.getElementById('word-category');
+  const val = input.value.trim();
+  if(!val) return;
+  state.words.push({id: Date.now(), text: val, category: catSelect.value});
+  input.value=''; persist(); renderWords();
+}
+function renderWords(){
+  const d = getDay(todayStr());
+  const list = document.getElementById('word-list');
+  list.innerHTML='';
+  if(state.words.length===0){ list.innerHTML = '<p class="hint" style="margin:0;">لم تُضِف أي كلمات بعد.</p>'; return; }
+  wordCategories.forEach(cat=>{
+    const items = state.words.filter(w=>(w.category||'other')===cat.id);
+    if(items.length===0) return;
+    const head = document.createElement('div'); head.className='word-cat-label'; head.textContent=cat.label; list.appendChild(head);
+    items.forEach(w=>{
+      const practiced = d.practicedWordIds.includes(w.id);
+      const row = document.createElement('div');
+      row.className = 'word-row'+(practiced?' practiced':'');
+      row.innerHTML = `<span class="word-text">${w.text}</span><button class="btn word-btn practice-btn">${practiced?'تم اليوم ✓':'تدربت'}</button><button class="icon-btn del-btn" aria-label="حذف">✕</button>`;
+      row.querySelector('.practice-btn').addEventListener('click', ()=>{
+        const i = d.practicedWordIds.indexOf(w.id);
+        if(i===-1) d.practicedWordIds.push(w.id); else d.practicedWordIds.splice(i,1);
+        persist(); renderWords(); renderToday();
+      });
+      row.querySelector('.del-btn').addEventListener('click', ()=>{ state.words = state.words.filter(x=>x.id!==w.id); persist(); renderWords(); });
+      list.appendChild(row);
+    });
+  });
+}
+function renderPrepset(){ renderAutoWords(currentPassage()); renderWords(); }
+
+/* ---------- tally ---------- */
+function renderTally(){
+  const d = getDay(todayStr());
+  document.getElementById('pullout-num').textContent = toAr(d.pullOut);
+  document.getElementById('cancel-num').textContent = toAr(d.cancellation);
+}
+document.getElementById('pullout-add').addEventListener('click', ()=>{ const d=getDay(todayStr()); d.pullOut++; persist(); renderTally(); renderToday(); });
+document.getElementById('cancel-add').addEventListener('click', ()=>{ const d=getDay(todayStr()); d.cancellation++; persist(); renderTally(); renderToday(); });
+
+/* ---------- voluntary stuttering ---------- */
+function renderVoluntary(){
+  const weekly = weeklySum('voluntaryCount');
+  document.getElementById('voluntary-count').textContent = 'هذا الأسبوع: '+toAr(weekly)+' / ٢ محاولة على الأقل';
+}
+document.getElementById('voluntary-log').addEventListener('click', ()=>{
+  const d = getDay(todayStr()); d.voluntaryCount = (d.voluntaryCount||0)+1;
+  persist(); renderVoluntary(); renderToday();
+});
+
+/* ---------- spontaneous speech ---------- */
+let spontaneousActive = false, spontaneousStart = null, spontaneousTicker = null;
+function renderSpontaneous(){
+  const idx = dayIndexToday();
+  const prompts = state.readingLang==='en' ? spontaneousPromptsEn : spontaneousPromptsAr;
+  document.getElementById('spontaneous-prompt').textContent = prompts[(idx-1) % prompts.length];
+  document.getElementById('spontaneous-prompt').style.direction = state.readingLang==='en' ? 'ltr' : 'rtl';
+  document.getElementById('spontaneous-prompt').style.textAlign = state.readingLang==='en' ? 'left' : 'right';
+  if(!spontaneousActive){
+    document.getElementById('spontaneous-stopwatch').textContent = '٠:٠٠';
+    document.getElementById('spontaneous-btn').textContent = 'ابدأ التحدث';
+  }
+  const weekly = weeklySum('spontaneousCount');
+  document.getElementById('spontaneous-count').textContent = 'هذا الأسبوع: '+toAr(weekly)+' / ٢ محاولة على الأقل';
+}
+document.getElementById('spontaneous-btn').addEventListener('click', function(){
+  if(!spontaneousActive){
+    spontaneousActive = true; spontaneousStart = Date.now();
+    this.textContent = 'أنهيت التحدث';
+    document.getElementById('spontaneous-naturalness-block').style.display='none';
+    spontaneousTicker = setInterval(()=>{
+      const elapsed = Math.floor((Date.now()-spontaneousStart)/1000);
+      const m = Math.floor(elapsed/60), s = elapsed%60;
+      document.getElementById('spontaneous-stopwatch').textContent = toAr(m)+':'+toAr(String(s).padStart(2,'0'));
+    }, 250);
+  } else {
+    spontaneousActive = false; clearInterval(spontaneousTicker);
+    const d = getDay(todayStr());
+    d.spontaneousCount = (d.spontaneousCount||0)+1;
+    persist();
+    document.getElementById('spontaneous-naturalness-block').style.display='block';
+    this.textContent = 'حاول موضوعاً آخر';
+    renderSpontaneous(); renderToday();
+  }
+});
+function renderSpontaneousNaturalnessRow(){
+  const row = document.getElementById('spontaneous-naturalness-row');
+  if(row.children.length) return;
+  for(let i=1;i<=5;i++){
+    const btn = document.createElement('button');
+    btn.className='btn'; btn.style.flex='1'; btn.textContent=toAr(i);
+    btn.addEventListener('click', ()=>{
+      const d = getDay(todayStr()); d.spontaneousNaturalness = i; persist();
+      document.getElementById('spontaneous-naturalness-block').style.display='none';
+    });
+    row.appendChild(btn);
+  }
+}
+renderSpontaneousNaturalnessRow();
+
+/* ---------- mind: thoughts + self-disclosure ---------- */
+function renderMind(){
+  const d = getDay(todayStr());
+  const list = document.getElementById('thought-list');
+  list.innerHTML = (d.thoughts||[]).map(t=>
+    '<div class="card" style="margin-bottom:10px;">'+
+    '<p class="hint" style="margin-bottom:4px;"><strong style="color:var(--text-hi);">الفكرة:</strong> '+t.worry+'</p>'+
+    '<p class="hint" style="margin:0;"><strong style="color:var(--teal);">إعادة الصياغة:</strong> '+t.reframe+'</p></div>'
+  ).join('');
+  document.getElementById('disclosure-status').textContent = d.selfDisclosurePracticed ? 'تدربت عليها اليوم ✓' : 'لم تتدرب عليها اليوم بعد';
+}
+document.getElementById('thought-add').addEventListener('click', ()=>{
+  const worryInput = document.getElementById('thought-worry');
+  const reframeInput = document.getElementById('thought-reframe');
+  const worry = worryInput.value.trim(); const reframe = reframeInput.value.trim();
+  if(!worry || !reframe) return;
+  const d = getDay(todayStr());
+  d.thoughts.push({worry, reframe, id:Date.now()});
+  worryInput.value=''; reframeInput.value='';
+  persist(); renderMind(); renderToday();
+});
+document.getElementById('disclosure-log').addEventListener('click', ()=>{
+  const d = getDay(todayStr()); d.selfDisclosurePracticed = true;
+  persist(); renderMind(); renderToday();
+});
+
+/* ---------- audio recording ---------- */
+let mediaRecorder=null, recordedChunks=[], mediaStream=null;
+const recordBtn = document.getElementById('record-btn');
+const playback = document.getElementById('record-playback');
+const recordStatus = document.getElementById('record-status');
+recordBtn.addEventListener('click', async ()=>{
+  if(mediaRecorder && mediaRecorder.state==='recording'){ mediaRecorder.stop(); return; }
+  if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){
+    recordStatus.style.display='block';
+    recordStatus.textContent = 'هذا المتصفح لا يدعم تسجيل الصوت مباشرة. جرّب تسجيل نفسك بتطبيق الصوت في هاتفك.';
+    return;
+  }
+  try{ mediaStream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(err){
+    recordStatus.style.display='block';
+    recordStatus.textContent = 'تعذّر الوصول إلى الميكروفون. جرّب تسجيل نفسك بتطبيق الصوت في هاتفك أثناء القراءة.';
+    return;
+  }
+  recordedChunks = [];
+  let options = undefined;
+  for(const t of ['audio/webm','audio/mp4','audio/ogg','audio/aac']){
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)){ options={mimeType:t}; break; }
+  }
+  try{ mediaRecorder = options ? new MediaRecorder(mediaStream, options) : new MediaRecorder(mediaStream); }
+  catch(e){
+    recordStatus.style.display='block';
+    recordStatus.textContent = 'هذا المتصفح لا يدعم تسجيل الصوت. جرّب تطبيق الصوت في هاتفك بدلاً من ذلك.';
+    mediaStream.getTracks().forEach(t=>t.stop());
+    return;
+  }
+  mediaRecorder.ondataavailable = e=>{ if(e.data.size>0) recordedChunks.push(e.data); };
+  mediaRecorder.onstop = ()=>{
+    const blob = new Blob(recordedChunks, {type:(mediaRecorder.mimeType)||'audio/webm'});
+    playback.src = URL.createObjectURL(blob); playback.style.display='block';
+    recordBtn.textContent = 'سجّل صوتك أثناء القراءة'; recordStatus.style.display='none';
+    mediaStream.getTracks().forEach(t=>t.stop());
+  };
+  try{ mediaRecorder.start(); }
+  catch(e){
+    recordStatus.style.display='block';
+    recordStatus.textContent = 'تعذّر بدء التسجيل. جرّب مرة أخرى أو استخدم تطبيق الصوت في هاتفك.';
+    mediaStream.getTracks().forEach(t=>t.stop());
+    return;
+  }
+  recordBtn.textContent = 'إيقاف التسجيل';
+  recordStatus.style.display='block';
+  recordStatus.textContent = 'جارٍ التسجيل الآن... اقرأ المقطع بصوت عالٍ.';
+});
+
+/* ---------- ladder ---------- */
+document.getElementById('ladder-add').addEventListener('click', addLadderStep);
+document.getElementById('ladder-input').addEventListener('keydown', e=>{ if(e.key==='Enter') addLadderStep(); });
+function addLadderStep(){
+  const input = document.getElementById('ladder-input');
+  const val = input.value.trim(); if(!val) return;
+  state.ladder.push({id: Date.now(), label: val, completed:false, date:null});
+  input.value=''; persist(); renderLadder();
+}
+function renderLadder(){
+  const list = document.getElementById('ladder-list');
+  list.innerHTML='';
+  state.ladder.forEach((item, i)=>{
+    const el = document.createElement('div');
+    el.className = 'ladder-item'+(item.completed?' done':'');
+    el.innerHTML = `<div class="ladder-num">${item.completed?'✓':toAr(i+1)}</div><div class="ladder-text"><div class="ladder-label">${item.label}</div>${item.date?'<div class="ladder-date">أُنجزت بتاريخ '+item.date+'</div>':''}</div>`;
+    el.addEventListener('click', ()=>{ item.completed=!item.completed; item.date=item.completed?todayStr():null; persist(); renderLadder(); renderToday(); });
+    list.appendChild(el);
+  });
+}
+
+/* ---------- log ---------- */
+function renderLog(){
+  let totalDays=0, totalCycles=0;
+  Object.values(state.days).forEach(d=>{
+    const bt=(d.calmCycles||0)+(d.speechCycles||0); totalCycles += bt;
+    if(bt>0 || d.readingDone || d.pullOut>0 || d.cancellation>0 || (d.practicedWordIds&&d.practicedWordIds.length>0)) totalDays++;
+  });
+  document.getElementById('stat-days').textContent = toAr(totalDays);
+  document.getElementById('stat-cycles').textContent = toAr(totalCycles);
+  const grid = document.getElementById('grid-cal'); grid.innerHTML='';
+  for(let i=0;i<42;i++){
+    const dateStr = addDays(state.startDate, i);
+    const cell = document.createElement('div');
+    const rec = state.days[dateStr];
+    const isFuture = dateStr > todayStr();
+    let cls='cell';
+    if(isFuture) cls+=' future';
+    else if(rec){
+      const bt=(rec.calmCycles||0)+(rec.speechCycles||0);
+      const doneCount = [bt>=BREATH_TARGET, rec.readingDone, (rec.pullOut>0||rec.cancellation>0||(rec.practicedWordIds&&rec.practicedWordIds.length>0)||(rec.autoWordsPracticed&&rec.autoWordsPracticed.length>0))].filter(Boolean).length;
+      if(doneCount>=3) cls+=' full'; else if(doneCount>=1) cls+=' partial'; else cls+=' missed';
+    } else if(dateStr < todayStr()) cls+=' missed';
+    cell.className = cls; cell.textContent = toAr(i+1); cell.title = dateStr;
+    grid.appendChild(cell);
+  }
+  document.getElementById('note-area').value = getDay(todayStr()).note || '';
+  document.getElementById('start-date-input').value = state.startDate;
+  renderTrendCharts();
+}
+
+function buildTrendPoints(field){
+  const pts = [];
+  for(let i=0;i<42;i++){
+    const dateStr = addDays(state.startDate, i);
+    const rec = state.days[dateStr];
+    if(rec && rec[field]!==null && rec[field]!==undefined) pts.push({x:i, y:rec[field]});
+  }
+  return pts;
+}
+function renderTrendLine(svgId, points, yMin, yMax, refLine){
+  const svg = document.getElementById(svgId);
+  const W=300, H=80, pad=8;
+  if(points.length<2){
+    svg.innerHTML = '<text x="10" y="44" fill="var(--text-low)" font-size="11">لا توجد بيانات كافية بعد — تحتاج يومين على الأقل</text>';
+    return;
+  }
+  const xScale = i => pad + (i/41)*(W-2*pad);
+  const yScale = v => H-pad - ((Math.max(yMin,Math.min(yMax,v))-yMin)/(yMax-yMin))*(H-2*pad);
+  const path = points.map((p,idx)=> (idx===0?'M':'L')+xScale(p.x).toFixed(1)+','+yScale(p.y).toFixed(1)).join(' ');
+  const refY = yScale(refLine).toFixed(1);
+  svg.innerHTML =
+    '<line x1="'+pad+'" y1="'+refY+'" x2="'+(W-pad)+'" y2="'+refY+'" stroke="var(--text-low)" stroke-dasharray="3,3" stroke-width="1"/>'+
+    '<path d="'+path+'" fill="none" stroke="var(--teal)" stroke-width="2.2"/>';
+}
+function renderTrendCharts(){
+  renderTrendLine('wpm-chart', buildTrendPoints('readingWPM'), 20, 110, TARGET_WPM);
+  renderTrendLine('naturalness-chart', buildTrendPoints('readingNaturalness'), 1, 5, 3);
+}
+
+function generateSpecialistReport(){
+  let activeDays=0, totalWpm=0, wpmCount=0, totalNat=0, natCount=0;
+  let pullOutTotal=0, cancelTotal=0, voluntaryTotal=0, easyTotal=0, lightTotal=0, spontaneousTotal=0;
+  const noteLines = [];
+  Object.entries(state.days).sort().forEach(([date,d])=>{
+    const bt=(d.calmCycles||0)+(d.speechCycles||0);
+    if(bt>0||d.readingDone||d.pullOut>0||d.cancellation>0) activeDays++;
+    if(d.readingWPM){ totalWpm+=d.readingWPM; wpmCount++; }
+    if(d.readingNaturalness){ totalNat+=d.readingNaturalness; natCount++; }
+    pullOutTotal += d.pullOut||0; cancelTotal += d.cancellation||0;
+    voluntaryTotal += d.voluntaryCount||0; easyTotal += d.easyOnsetCount||0; lightTotal += d.lightContactCount||0;
+    spontaneousTotal += d.spontaneousCount||0;
+    if(d.note) noteLines.push('- '+date+': '+d.note);
+  });
+  const avgWpm = wpmCount? Math.round(totalWpm/wpmCount) : null;
+  const avgNat = natCount? (totalNat/natCount).toFixed(1) : null;
+  const ladderDone = state.ladder.filter(l=>l.completed).length;
+
+  let r = 'ملخص تدريب تطبيق طليق\n';
+  r += 'الاسم: '+(state.profileName||'-')+'\n';
+  r += 'الفترة: '+state.startDate+' إلى '+todayStr()+'\n';
+  r += 'أيام نشطة: '+activeDays+' من 42\n\n';
+  r += 'الكلام المُطال:\n';
+  r += '- متوسط سرعة القراءة: '+(avgWpm? avgWpm+' كلمة/دقيقة (الهدف حوالي '+TARGET_WPM+')' : 'لا بيانات كافية')+'\n';
+  r += '- متوسط تقييم طبيعية الكلام: '+(avgNat? avgNat+' من 5' : 'لا بيانات كافية')+'\n\n';
+  r += 'إجمالي تطبيق التقنيات عبر الفترة:\n';
+  r += '- السحب (Pull-out): '+pullOutTotal+' مرة\n';
+  r += '- الإلغاء (Cancellation): '+cancelTotal+' مرة\n';
+  r += '- التأتأة الطوعية: '+voluntaryTotal+' مرة\n';
+  r += '- البدء اللين: '+easyTotal+' مرة\n';
+  r += '- التماس المفصلي الخفيف: '+lightTotal+' مرة\n';
+  r += '- الكلام التلقائي غير المُعَدّ: '+spontaneousTotal+' مرة\n\n';
+  r += 'سلّم التعرض المتدرج: '+ladderDone+' من '+state.ladder.length+' خطوة مكتملة\n\n';
+  if(noteLines.length) r += 'ملاحظات يومية مسجّلة:\n'+noteLines.join('\n')+'\n';
+  return r;
+}
+document.getElementById('report-copy-btn').addEventListener('click', async ()=>{
+  const text = generateSpecialistReport();
+  const statusEl = document.getElementById('report-status');
+  try{
+    await navigator.clipboard.writeText(text);
+    statusEl.textContent = 'تم نسخ الملخص. الصقه في رسالة أو مستند لمشاركته مع الأخصائي.';
+  }catch(e){
+    statusEl.textContent = 'تعذّر النسخ التلقائي في هذا المتصفح. استخدم زر التنزيل بدلاً منه.';
+  }
+});
+document.getElementById('report-download-btn').addEventListener('click', ()=>{
+  const text = generateSpecialistReport();
+  const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='taleeq-report-'+todayStr()+'.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+});
+document.getElementById('note-area').addEventListener('input', function(){ getDay(todayStr()).note = this.value; persist(); });
+document.getElementById('start-date-input').addEventListener('change', function(){ if(this.value){ state.startDate=this.value; persist(); renderAll(); } });
+document.getElementById('export-btn').addEventListener('click', ()=>{
+  const blob = new Blob([JSON.stringify(state)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download='stutter-plan-backup-'+todayStr()+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+});
+document.getElementById('import-btn').addEventListener('click', ()=>{ document.getElementById('import-file').click(); });
+document.getElementById('import-file').addEventListener('change', function(){
+  const file = this.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e)=>{
+    try{
+      const parsed = JSON.parse(e.target.result);
+      if(parsed && parsed.startDate){
+        state = parsed;
+        if(!state.words) state.words=[];
+        if(!state.ladder) state.ladder=defaultLadder();
+        if(!state.readingLang) state.readingLang='ar';
+        if(!state.days) state.days={};
+        Object.keys(state.days).forEach(k=>migrateDay(state.days[k]));
+        await persist(); renderAll();
+        alert('تم استيراد النسخة الاحتياطية بنجاح.');
+      } else alert('ملف غير صالح.');
+    }catch(err){ alert('تعذّرت قراءة الملف.'); }
+  };
+  reader.readAsText(file); this.value = '';
+});
+const osSteps = {
+  ios: ['افتح ملف طليق داخل متصفح Safari مباشرة.', 'اضغط أيقونة المشاركة في أسفل الشاشة.', 'مرّر لأسفل واختر "إضافة إلى الشاشة الرئيسية".', 'اضغط "إضافة" أعلى يمين الشاشة.'],
+  android: ['افتح ملف طليق داخل متصفح Chrome.', 'اضغط النقاط الثلاث أعلى يمين الشاشة.', 'اختر "إضافة إلى الشاشة الرئيسية".', 'أكّد الإضافة.']
+};
+function renderOsSteps(os){
+  document.getElementById('os-steps').innerHTML = osSteps[os].map(s=>'<li>'+s+'</li>').join('');
+  document.querySelectorAll('.os-btn').forEach(b=>b.classList.toggle('active', b.dataset.os===os));
+}
+document.querySelectorAll('.os-btn').forEach(btn=>{ btn.addEventListener('click', ()=> renderOsSteps(btn.dataset.os)); });
+renderOsSteps('ios');
+
+document.getElementById('notif-btn').addEventListener('click', async ()=>{
+  const hintEl = document.getElementById('notif-hint');
+  if(!('Notification' in window)){ hintEl.textContent = 'المتصفح الحالي لا يدعم التذكيرات.'; return; }
+  const perm = await Notification.requestPermission();
+  if(perm==='granted'){
+    hintEl.textContent = 'تم التفعيل. سيظهر تذكير إن بقي المتصفح مفتوحاً ولم تُكمل مهام اليوم.';
+    setInterval(()=>{
+      const hourNow = new Date().getHours();
+      const d = getDay(todayStr());
+      const bt = d.calmCycles + d.speechCycles;
+      const incomplete = !(bt>=BREATH_TARGET && d.readingDone);
+      if(hourNow>=20 && incomplete) new Notification('طليق', {body:'لم تُكمل مهام اليوم بعد. خصص خمس دقائق الآن.'});
+    }, 30*60*1000);
+  } else hintEl.textContent = 'لم يُسمح بالتذكيرات. يمكنك الاعتماد على منبه هاتفك.';
+});
+document.getElementById('reset-link').addEventListener('click', async ()=>{
+  if(confirm('سيتم حذف كل بيانات التدريب المحفوظة على هذا الجهاز نهائياً. هل أنت متأكد؟')){
+    state = defaultState(); await persist(); renderAll();
+  }
+});
+
+function renderAll(){
+  renderToday(); renderBreathing(); renderTechHub(); renderReading(); renderEasyOnset();
+  renderLightContact(); renderPrepset(); renderTally(); renderVoluntary(); renderSpontaneous(); renderMind();
+  renderLadder(); renderLog();
+}
+loadState();
+</script>
+</body>
+</html>
